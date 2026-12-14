@@ -1,0 +1,2 @@
+This is an invalid test input.
+The application should reject this file because .txt is not a supported contract format.
