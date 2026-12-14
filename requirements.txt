@@ -1,0 +1,6 @@
+openai
+python-docx
+pymupdf
+requests
+python-dotenv
+pytest
