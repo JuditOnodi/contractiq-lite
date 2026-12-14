@@ -1,8 +1,8 @@
 
 {
   "supplier_name": {
-    "value": null,
-    "extraction_status": "Missing"
+    "value": "ABC Components B.V.",
+    "extraction_status": "Found"
   },
   "payment_terms": {
     "value": 60,
