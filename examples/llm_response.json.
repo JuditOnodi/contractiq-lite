@@ -1,0 +1,37 @@
+
+{
+  "supplier_name": {
+    "value": null,
+    "extraction_status": "Missing"
+  },
+  "payment_terms": {
+    "value": 60,
+    "unit": "days",
+    "evidence": "Buyer shall pay the invoice within sixty (60) days of invoice date.",
+    "clause_reference": "Annex 1, Article 7(b)",
+    "extraction_status": "Found",
+    "conditions": "Two Buyer Affiliates have a 120-day payment term under Annex 2."
+  },
+  "price_increase_notification": {
+    "value": 30,
+    "unit": "days",
+    "evidence": "All change(s) of price(s) must be made known to Buyer at least thirty (30) days in advance.",
+    "clause_reference": "Annex 1, Article 6(c)",
+    "extraction_status": "Found"
+  },
+  "warranty": {
+    "value": 30,
+    "unit": "months",
+    "evidence": "The warranty period shall be a minimum of thirty (30) months from date of production.",
+    "clause_reference": "Annex 7, Article 1",
+    "extraction_status": "Found"
+  },
+  "termination_notice": {
+    "value": null,
+    "unit": "days",
+    "evidence": "The agreement expires automatically after a period of 3 years without any notice of termination being required.",
+    "clause_reference": "Clause 10.1",
+    "extraction_status": "Missing",
+    "conditions": "No general termination notice period is specified. Separate immediate termination rights exist."
+  }
+}
