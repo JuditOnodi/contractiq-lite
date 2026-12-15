@@ -213,6 +213,12 @@ The current end-to-end demonstration uses mock LLM and Airtable responses. Live 
 
 ## 12. Project status
 
-Prototype implementation and automated mock-mode testing are in progress.
+The ContractIQ Lite prototype implementation and automated testing are complete.
 
-The current test suite contains six automated tests.
+- The end-to-end contract assessment workflow has been successfully tested in mock mode.
+- Six automated tests pass.
+- One genuine OpenAI extraction was successfully performed using the synthetic supplier contract. The returned JSON was validated and assessed.
+- The Airtable API client is implemented, but a live Airtable connection has not yet been tested. Destination delivery has been demonstrated using a safe mock response.
+- Failure handling has been tested for invalid input, duplicate contracts, malformed JSON, missing required fields, missing supplier information and simulated Airtable connection failure.
+
+**Current limitations:** This is a prototype, not a production-ready application. Live Airtable delivery, production deployment, authentication and multi-user functionality are outside the current scope.
