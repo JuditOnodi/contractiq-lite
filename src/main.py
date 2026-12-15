@@ -1,6 +1,8 @@
 
 import argparse
 import json
+import requests
+from pathlib import Path
 from datetime import datetime, timezone
 
 from src.input_validation import validate_contract
@@ -56,7 +58,7 @@ def process_contract(file_path, mock_mode=True):
     Mock mode is enabled by default to avoid external API requests.
     """
 
-    # 1. Validate the input file and extract its text
+    # 1. Validate input and extract contract text
     contract = validate_contract(file_path)
 
     # 2. Check whether the contract already exists
@@ -68,13 +70,13 @@ def process_contract(file_path, mock_mode=True):
     if duplicate:
         raise ValueError("Duplicate contract — no new record created.")
 
-    # 3. Run the duplicate protection check
+    # 3. Run duplicate protection check
     check_for_duplicate(
         contract["contract_fingerprint"],
         [],
     )
 
-    # 4. Extract contract information using the LLM client
+    # 4. Extract contract information
     extraction = extract_contract_information(
         contract["contract_text"],
         contract["file_name"],
@@ -84,7 +86,7 @@ def process_contract(file_path, mock_mode=True):
     # 5. Validate the LLM response
     extraction = validate_llm_response(extraction)
 
-    # 6. Stop if the supplier name is missing or unclear
+    # 6. Stop if supplier name is missing or unclear
     supplier = extraction["supplier_name"]
 
     if (
@@ -97,25 +99,54 @@ def process_contract(file_path, mock_mode=True):
             "No Airtable record was created."
         )
 
-    # 7. Assess the commercial terms using Python
+    # 7. Assess commercial terms using Python
     assessment = assess_contract(extraction)
 
     # 8. Prepare the Airtable record
     record = prepare_airtable_record(contract, assessment)
 
-    # 9. Send the record to Airtable (mock mode by default)
-    delivery = create_airtable_record(
-        record,
-        mock_mode=mock_mode,
-    )
+    # 9. Send record to Airtable
+    try:
+        delivery = create_airtable_record(
+            record,
+            mock_mode=mock_mode,
+        )
 
-    return {
-        "success": True,
-        "mock": mock_mode,
-        "supplier_name": assessment["supplier_name"],
-        "overall_status": assessment["overall_status"],
-        "delivery": delivery,
-    }
+        return {
+            "success": True,
+            "mock": mock_mode,
+            "supplier_name": assessment["supplier_name"],
+            "overall_status": assessment["overall_status"],
+            "delivery": delivery,
+        }
+
+    except requests.RequestException as error:
+        # Save the validated record locally if Airtable is unavailable
+        fallback_file = (
+            Path(__file__).resolve().parent.parent
+            / "examples"
+            / "pending_airtable_record.json"
+        )
+
+        with open(fallback_file, "w", encoding="utf-8") as file:
+            json.dump(record, file, indent=2, ensure_ascii=False)
+
+        return {
+            "success": False,
+            "mock": mock_mode,
+            "supplier_name": assessment["supplier_name"],
+            "overall_status": assessment["overall_status"],
+            "delivery": {
+                "success": False,
+                "status": "Pending",
+                "message": (
+                    "Airtable delivery failed. "
+                    "Record saved locally for retry."
+                ),
+                "error": str(error),
+                "fallback_file": str(fallback_file),
+            },
+        }
 
 
 if __name__ == "__main__":
