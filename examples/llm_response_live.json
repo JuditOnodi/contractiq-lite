@@ -1,0 +1,38 @@
+{
+  "supplier_name": {
+    "value": "ABC Components B.V.",
+    "extraction_status": "Found"
+  },
+  "payment_terms": {
+    "value": 60,
+    "unit": "days",
+    "evidence": "c. Buyer shall pay the invoice within sixty (60) days of invoice date.",
+    "clause_reference": "Article 7.b",
+    "extraction_status": "Found",
+    "conditions": "Standard payment term for this contract."
+  },
+  "price_increase_notification": {
+    "value": 30,
+    "unit": "days",
+    "evidence": "c. Prices shall be fixed for at least one (1) year, unless supplier and Buyer agree in writing upon the conditions which may lead to adapting prices and the manner in which such adaptation takes place, or otherwise. All change(s) of price(s) must be made known to Buyer at least thirty (30) days in advance.",
+    "clause_reference": "Article 6.b",
+    "extraction_status": "Found",
+    "conditions": ""
+  },
+  "warranty": {
+    "value": 30,
+    "unit": "months",
+    "evidence": "1. Warranty time: Minimum of 30 months from date of production.",
+    "clause_reference": "ANNEX 7.1",
+    "extraction_status": "Found",
+    "conditions": "Minimum warranty period from the date of production."
+  },
+  "termination_notice": {
+    "value": null,
+    "unit": "days",
+    "evidence": "",
+    "clause_reference": "",
+    "extraction_status": "Missing",
+    "conditions": ""
+  }
+}

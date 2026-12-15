@@ -1,0 +1,46 @@
+{
+  "supplier_name": "ABC Components B.V.",
+  "terms": {
+    "payment_terms": {
+      "actual_value": 60,
+      "unit": "days",
+      "required_minimum": 60,
+      "shortfall": 0,
+      "assessment": "Compliant",
+      "evidence": "c. Buyer shall pay the invoice within sixty (60) days of invoice date.",
+      "clause_reference": "Article 7.b",
+      "conditions": "Standard payment term for this contract."
+    },
+    "price_increase_notification": {
+      "actual_value": 30,
+      "unit": "days",
+      "required_minimum": 90,
+      "shortfall": 60,
+      "assessment": "Deviation",
+      "evidence": "c. Prices shall be fixed for at least one (1) year, unless supplier and Buyer agree in writing upon the conditions which may lead to adapting prices and the manner in which such adaptation takes place, or otherwise. All change(s) of price(s) must be made known to Buyer at least thirty (30) days in advance.",
+      "clause_reference": "Article 6.b",
+      "conditions": ""
+    },
+    "warranty": {
+      "actual_value": 30,
+      "unit": "months",
+      "required_minimum": 24,
+      "shortfall": 0,
+      "assessment": "Compliant",
+      "evidence": "1. Warranty time: Minimum of 30 months from date of production.",
+      "clause_reference": "ANNEX 7.1",
+      "conditions": "Minimum warranty period from the date of production."
+    },
+    "termination_notice": {
+      "actual_value": null,
+      "unit": "days",
+      "required_minimum": 90,
+      "shortfall": null,
+      "assessment": "Needs review",
+      "evidence": "",
+      "clause_reference": "",
+      "conditions": ""
+    }
+  },
+  "overall_status": "Needs review"
+}
