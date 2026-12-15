@@ -1,0 +1,33 @@
+{
+  "success": true,
+  "mock": true,
+  "supplier_name": "ABC Components B.V.",
+  "overall_status": "Needs review",
+  "delivery": {
+    "success": true,
+    "mock": true,
+    "record": {
+      "Supplier Name": "ABC Components B.V.",
+      "Contract File Name": "input_valid.docx",
+      "Payment Terms": 60,
+      "Payment Evidence": "Buyer shall pay the invoice within sixty (60) days of invoice date.",
+      "Payment Clause": "Annex 1, Article 7(b)",
+      "Payment Assessment": "Compliant",
+      "Price Increase Notice": 30,
+      "Price Increase Evidence": "All change(s) of price(s) must be made known to Buyer at least thirty (30) days in advance.",
+      "Price Increase Clause": "Annex 1, Article 6(c)",
+      "Price Increase Assessment": "Deviation",
+      "Warranty": 30,
+      "Warranty Evidence": "The warranty period shall be a minimum of thirty (30) months from date of production.",
+      "Warranty Clause": "Annex 7, Article 1",
+      "Warranty Assessment": "Compliant",
+      "Termination Notice": null,
+      "Termination Evidence": "The agreement expires automatically after a period of 3 years without any notice of termination being required.",
+      "Termination Clause": "Clause 10.1",
+      "Termination Assessment": "Needs review",
+      "Overall Status": "Needs review",
+      "Contract Fingerprint": "6aea91e8aa89e9316373f02e7eed0e396fe4e980",
+      "Processed At": "2026-12-15T10:15:25.124966+00:00"
+    }
+  }
+}
