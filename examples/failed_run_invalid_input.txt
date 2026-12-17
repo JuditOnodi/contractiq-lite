@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\prins\OneDrive\Desktop\ironhack\Week 3\contractiq-lite\src\main.py", line 137, in <module>
+    result = process_contract(args.file, mock_mode=True)
+  File "C:\Users\prins\OneDrive\Desktop\ironhack\Week 3\contractiq-lite\src\main.py", line 61, in process_contract
+    contract = validate_contract(file_path)
+  File "C:\Users\prins\OneDrive\Desktop\ironhack\Week 3\contractiq-lite\src\input_validation.py", line 94, in validate_contract
+    contract_text = load_contract_text(file_path)
+  File "C:\Users\prins\OneDrive\Desktop\ironhack\Week 3\contractiq-lite\src\input_validation.py", line 39, in load_contract_text
+    raise ValueError(
+        "Unsupported file format. Please provide a .docx or .pdf file."
+    )
+ValueError: Unsupported file format. Please provide a .docx or .pdf file.

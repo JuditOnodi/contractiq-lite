@@ -14,9 +14,10 @@ TERM_FIELDS = list(EXPECTED_UNITS.keys())
 VALID_STATUSES = {"Found", "Missing", "Ambiguous"}
 
 
-def validate_llm_response(response):
+def validate_llm_response(response, contract_text=None):
     """
     Validate the structure and basic data types of an LLM response.
+    Optionally verify that evidence quotes appear in the original contract.
     Accepts either a JSON string or a Python dictionary.
     """
 
@@ -106,5 +107,10 @@ def validate_llm_response(response):
                 raise ValueError(
                     f"{field} must have evidence when status is Found."
                 )
+
+            # Verify the evidence quote against the original contract.
+            if contract_text is not None:
+                if term["evidence"].strip() not in contract_text:
+                    term["extraction_status"] = "Ambiguous"
 
     return response

@@ -165,6 +165,7 @@ python -m src.main examples/input_valid.pdf
 ```
 
 The application prints a structured JSON result containing the supplier name, extracted terms, evidence, assessments, fingerprint and delivery result.
+**Live mode:** The current command-line workflow runs in mock mode. A genuine OpenAI extraction can be performed separately by calling the extraction function with `mock_mode=False` and a configured `OPENAI_API_KEY`. This does not enable live Airtable delivery.
 
 ## 8. Running automated tests
 

@@ -83,8 +83,11 @@ def process_contract(file_path, mock_mode=True):
         mock_mode=mock_mode,
     )
 
-    # 5. Validate the LLM response
-    extraction = validate_llm_response(extraction)
+    # 5. Validate the LLM response and verify evidence against source text
+    extraction = validate_llm_response(
+        extraction,
+        contract["contract_text"],
+    )
 
     # 6. Stop if supplier name is missing or unclear
     supplier = extraction["supplier_name"]
