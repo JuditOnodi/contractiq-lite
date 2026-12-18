@@ -51,36 +51,41 @@ def prepare_airtable_record(contract, assessment):
     }
 
 
-def process_contract(file_path, mock_mode=True):
+def process_contract(
+    file_path,
+    llm_mock_mode=True,
+    airtable_mock_mode=True,
+):
     """
     Run the complete contract assessment workflow.
 
-    Mock mode is enabled by default to avoid external API requests.
+    OpenAI extraction and Airtable delivery have separate mock settings.
     """
 
     # 1. Validate input and extract contract text
     contract = validate_contract(file_path)
 
-    # 2. Check whether the contract already exists
+    # 2. Check whether the contract already exists.
+    # Duplicate lookup remains in mock mode when Airtable is mocked.
     duplicate = find_existing_fingerprint(
         contract["contract_fingerprint"],
-        mock_mode=mock_mode,
+        mock_mode=airtable_mock_mode,
     )
 
     if duplicate:
         raise ValueError("Duplicate contract — no new record created.")
 
-    # 3. Run duplicate protection check
+    # 3. Run local duplicate protection check
     check_for_duplicate(
         contract["contract_fingerprint"],
         [],
     )
 
-    # 4. Extract contract information
+    # 4. Extract contract information using OpenAI
     extraction = extract_contract_information(
         contract["contract_text"],
         contract["file_name"],
-        mock_mode=mock_mode,
+        mock_mode=llm_mock_mode,
     )
 
     # 5. Validate the LLM response and verify evidence against source text
@@ -108,16 +113,18 @@ def process_contract(file_path, mock_mode=True):
     # 8. Prepare the Airtable record
     record = prepare_airtable_record(contract, assessment)
 
-    # 9. Send record to Airtable
+    # 9. Send record to Airtable (mock mode for this demonstration)
     try:
         delivery = create_airtable_record(
             record,
-            mock_mode=mock_mode,
+            mock_mode=airtable_mock_mode,
         )
 
         return {
             "success": True,
-            "mock": mock_mode,
+            "mock": llm_mock_mode and airtable_mock_mode,
+            "llm_mock": llm_mock_mode,
+            "airtable_mock": airtable_mock_mode,
             "supplier_name": assessment["supplier_name"],
             "overall_status": assessment["overall_status"],
             "delivery": delivery,
@@ -136,7 +143,9 @@ def process_contract(file_path, mock_mode=True):
 
         return {
             "success": False,
-            "mock": mock_mode,
+            "mock": False,
+            "llm_mock": llm_mock_mode,
+            "airtable_mock": airtable_mock_mode,
             "supplier_name": assessment["supplier_name"],
             "overall_status": assessment["overall_status"],
             "delivery": {
@@ -164,6 +173,10 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
-    result = process_contract(args.file, mock_mode=True)
+    result = process_contract(
+        args.file,
+        llm_mock_mode=False,
+        airtable_mock_mode=True,
+    )
 
     print(json.dumps(result, indent=2, ensure_ascii=False))

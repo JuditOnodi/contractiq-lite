@@ -1,0 +1,36 @@
+
+{
+  "success": true,
+  "mock": false,
+  "llm_mock": false,
+  "airtable_mock": true,
+  "supplier_name": "ABC Components B.V.",
+  "overall_status": "Needs review",
+  "delivery": {
+    "success": true,
+    "mock": true,
+    "record": {
+      "Supplier Name": "ABC Components B.V.",
+      "Contract File Name": "input_valid.docx",
+      "Payment Terms": 60,
+      "Payment Evidence": "Buyer shall pay the invoice within sixty (60) days of invoice date.",
+      "Payment Clause": "Article 7.b",
+      "Payment Assessment": "Compliant",
+      "Price Increase Notice": 30,
+      "Price Increase Evidence": "All change(s) of price(s) must be made known to Buyer at least thirty (30) days in advance.",
+      "Price Increase Clause": "Article 6.b",
+      "Price Increase Assessment": "Deviation",
+      "Warranty": 30,
+      "Warranty Evidence": "Warranty time: Minimum of 30 months from date of production.",
+      "Warranty Clause": "Annex 7. Service and Warranty, Section 1",
+      "Warranty Assessment": "Compliant",
+      "Termination Notice": null,
+      "Termination Evidence": "",
+      "Termination Clause": "",
+      "Termination Assessment": "Needs review",
+      "Overall Status": "Needs review",
+      "Contract Fingerprint": "6aea91e8aa89e9316373f02e7eed0e396fe4e980",
+      "Processed At": "2026-12-17T23:56:23.244618+00:00"
+    }
+  }
+}
